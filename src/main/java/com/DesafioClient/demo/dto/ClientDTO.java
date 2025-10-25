@@ -1,6 +1,9 @@
 package com.DesafioClient.demo.dto;
 
 import com.DesafioClient.demo.entities.Client;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
@@ -8,35 +11,38 @@ public class ClientDTO {
 
     private Long id;
 
+    @NotBlank(message = "Nome nao pode ser vazio")
+    @Size(min = 3, max = 80, message = "O nome deve ter entre 3 a 80 Caractere")
     private String name;
 
     private String cpf;
 
     private Double income;
 
-    private LocalDate birth_date;
+    @PastOrPresent(message = "A data de nascimento nao pode ser futura")
+    private LocalDate birthDate;
 
     private Integer children;
 
     public ClientDTO (){
     }
 
-    public ClientDTO(Long id, String name, String cpf, Double income, LocalDate birth_date, Integer children) {
+    public ClientDTO(Long id, String name, String cpf, Double income, LocalDate birthDate, Integer children) {
         this.id = id;
         this.name = name;
         this.cpf = cpf;
         this.income = income;
-        this.birth_date = birth_date;
+        this.birthDate = birthDate;
         this.children = children;
     }
 
     public ClientDTO(Client entity) {
-        this.id = entity.getId();
-        this.name = entity.getName();
-        this.cpf = entity.getCpf();
-        this.income = entity.getIncome();
-        this.birth_date = entity.birth_date();
-        this.children = entity.getChildren();
+        id = entity.getId();
+        name = entity.getName();
+        cpf = entity.getCpf();
+        income = entity.getIncome();
+        birthDate = entity.getBirthDate();
+        children = entity.getChildren();
     }
 
     public Long getId() {
@@ -71,12 +77,13 @@ public class ClientDTO {
         this.income = income;
     }
 
-    public LocalDate getBirth_date() {
-        return birth_date;
+    public LocalDate getBirthDate() {
+        return birthDate;
     }
 
-    public void setBirth_date(LocalDate birth_date) {
-        this.birth_date = birth_date;
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
     }
 
     public Integer getChildren() {
